@@ -40,6 +40,8 @@ export interface ConfigData {
   loginWebsiteUrl: string;
   loginUsernamePlaceholder: string;
   loginForgotPasswordUrl: string;
+  loginWelcomeTitle: string;
+  loginWelcomeText: string;
   loginLogoMaxHeight: string;
   loginLogoMaxWidth: string;
   loginShowHeading: boolean;
@@ -220,6 +222,8 @@ function configState(data: ConfigData): AppConfig {
       loginWebsiteUrl: data.loginWebsiteUrl,
       loginUsernamePlaceholder: data.loginUsernamePlaceholder,
       loginForgotPasswordUrl: data.loginForgotPasswordUrl,
+      loginWelcomeTitle: data.loginWelcomeTitle,
+      loginWelcomeText: data.loginWelcomeText,
       loginLogoMaxHeight: data.loginLogoMaxHeight,
       loginLogoMaxWidth: data.loginLogoMaxWidth,
       loginShowHeading: data.loginShowHeading,
@@ -292,6 +296,8 @@ export function useConfig(): AppConfig {
     loginWebsiteUrl: configCache?.loginWebsiteUrl || '',
     loginUsernamePlaceholder: configCache?.loginUsernamePlaceholder || '',
     loginForgotPasswordUrl: configCache?.loginForgotPasswordUrl || '',
+    loginWelcomeTitle: configCache?.loginWelcomeTitle || '',
+    loginWelcomeText: configCache?.loginWelcomeText || '',
     loginLogoMaxHeight: configCache?.loginLogoMaxHeight || '',
     loginLogoMaxWidth: configCache?.loginLogoMaxWidth || '',
     loginShowHeading: configCache?.loginShowHeading ?? true,

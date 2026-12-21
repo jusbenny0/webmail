@@ -38,6 +38,7 @@ const MANAGED_ENV = [
   'JMAP_SERVERS', 'JMAP_SERVER_AUTO_PICK_BY_DOMAIN', 'SOURCE_CODE_URL', 'LOGIN_SHOW_REMEMBER_ME', 'BROWSER_SESSION_SIGN_IN',
   'ACCESSIBILITY_STATEMENT_URL', 'ACCESSIBILITY_FEEDBACK_URL', 'HELP_URL', 'EASY_READ_URL', 'SIGN_LANGUAGE_URL',
   'LOGIN_USERNAME_PLACEHOLDER', 'TRUSTED_AUTHSERV_IDS', 'LOGIN_FORGOT_PASSWORD_URL',
+  'LOGIN_WELCOME_TITLE', 'LOGIN_WELCOME_TEXT',
 ] as const;
 
 describe('config API route', () => {
@@ -221,6 +222,18 @@ describe('config API route', () => {
     expect(config.signLanguageUrl).toBe('');
   });
 
+  it('serves the login welcome title and text from the environment', async () => {
+    const empty = await getConfig();
+    expect(empty.loginWelcomeTitle).toBe('');
+    expect(empty.loginWelcomeText).toBe('');
+
+    vi.stubEnv('LOGIN_WELCOME_TITLE', 'Welcome to Acme');
+    vi.stubEnv('LOGIN_WELCOME_TEXT', 'One.\n\nTwo.');
+    const config = await getConfig();
+    expect(config.loginWelcomeTitle).toBe('Welcome to Acme');
+    expect(config.loginWelcomeText).toBe('One.\n\nTwo.');
+  });
+
   it('serves the forgot password link only as an http(s) URL', async () => {
     expect((await getConfig()).loginForgotPasswordUrl).toBe('');
 
@@ -335,6 +348,21 @@ describe('config API route', () => {
 
       expect((await getConfig({ host: 'mail1.example.com' })).loginUsernamePlaceholder).toBe('name@one.example');
       expect((await getConfig({ host: 'other.example.com' })).loginUsernamePlaceholder).toBe('name@default.example');
+    });
+
+    it('overrides the login welcome title and text per domain', async () => {
+      vi.stubEnv('LOGIN_WELCOME_TITLE', 'Default welcome');
+      vi.stubEnv('LOGIN_WELCOME_TEXT', 'Default text');
+      vi.stubEnv('DOMAIN_BRANDING', JSON.stringify([
+        { host: 'mail1.example.com', loginWelcomeTitle: 'Welcome to One', loginWelcomeText: 'Text for one.' },
+      ]));
+
+      const one = await getConfig({ host: 'mail1.example.com' });
+      expect(one.loginWelcomeTitle).toBe('Welcome to One');
+      expect(one.loginWelcomeText).toBe('Text for one.');
+      const other = await getConfig({ host: 'other.example.com' });
+      expect(other.loginWelcomeTitle).toBe('Default welcome');
+      expect(other.loginWelcomeText).toBe('Default text');
     });
 
     it('overrides the forgot password link per domain, as an http(s) URL only', async () => {

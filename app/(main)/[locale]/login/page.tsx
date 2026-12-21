@@ -22,6 +22,7 @@ import { LoginCornerControls, LoginFooter, loginHasFooter } from "./_page/login-
 import { DesktopHandoffBanner } from "./_page/login-options";
 import { DemoButton, DemoLoginPage } from "./_page/demo-login";
 import { LoginNotices } from "./_page/login-notices";
+import { LoginWelcome } from "./_page/login-welcome";
 import { PendingAccounts } from "./_page/pending-accounts";
 import { LoginSsoCard } from "./_page/login-sso-card";
 import { LoginPasswordForm } from "./_page/login-password-form";
@@ -146,6 +147,8 @@ function LoginPageContent() {
             </p>
           )}
         </div>
+
+        <LoginWelcome page={page} />
 
         {/* Form section */}
         <div className="px-8 pb-8">

@@ -94,6 +94,15 @@ describe('applyLiteConfig (config.json for the static build)', () => {
     expect(applyLiteConfig({ accountManagementLabel: 'Security' }).accountManagementLabel).toBe('Security');
   });
 
+  it('takes the login welcome title and text from the Lite config', () => {
+    expect(applyLiteConfig({}).loginWelcomeTitle).toBe('');
+    expect(applyLiteConfig({}).loginWelcomeText).toBe('');
+    const config = applyLiteConfig({ loginWelcomeTitle: 'Welcome', loginWelcomeText: 'One.\n\nTwo.' });
+    expect(config.loginWelcomeTitle).toBe('Welcome');
+    expect(config.loginWelcomeText).toBe('One.\n\nTwo.');
+    expect(applyLiteConfig({ loginWelcomeTitle: 42 }).loginWelcomeTitle).toBe('');
+  });
+
   it('keeps a forgot password link only as an http(s) URL', () => {
     expect(applyLiteConfig({}).loginForgotPasswordUrl).toBe('');
     expect(applyLiteConfig({ loginForgotPasswordUrl: 'https://account.acme.example/forgot' }).loginForgotPasswordUrl)

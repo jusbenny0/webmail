@@ -6,9 +6,11 @@ import { describe, expect, it, vi } from 'vitest';
 // from the translations. Under the card it shows what the operator set and
 // nothing about the version or a pending update.
 
+const searchOverrides = vi.hoisted(() => ({ value: '' }));
+
 vi.mock('next/navigation', () => ({
   useParams: () => ({ locale: 'de' }),
-  useSearchParams: () => new URLSearchParams(),
+  useSearchParams: () => new URLSearchParams(searchOverrides.value),
   useRouter: () => ({ push: vi.fn(), replace: vi.fn(), prefetch: vi.fn() }),
   usePathname: () => '/login',
 }));
@@ -108,6 +110,34 @@ describe('login page translations', () => {
         .toHaveAttribute('placeholder', 'max.mustermann@acme.example');
     } finally {
       configOverrides.value = {};
+    }
+  }, 30_000);
+
+  it('shows the welcome title and text as plain paragraphs, and not when adding an account', async () => {
+    const { unmount } = render(<LoginPage />);
+    await screen.findByLabelText('username_label', {}, { timeout: 10000 });
+    expect(screen.queryByTestId('login-welcome')).toBeNull();
+    unmount();
+
+    configOverrides.value = { loginWelcomeTitle: 'Welcome to Acme', loginWelcomeText: 'First <b>paragraph</b>.\r\n\r\nSecond one,\nsame paragraph.' };
+    try {
+      const view = render(<LoginPage />);
+      const box = await screen.findByTestId('login-welcome', {}, { timeout: 10000 });
+      expect(screen.getByRole('heading', { name: 'Welcome to Acme' })).toBeInTheDocument();
+      const paragraphs = box.querySelectorAll('p');
+      expect(paragraphs).toHaveLength(2);
+      expect(paragraphs[0].textContent).toBe('First <b>paragraph</b>.');
+      expect(box.querySelector('b')).toBeNull();
+      expect(paragraphs[1].textContent).toBe('Second one,\nsame paragraph.');
+      view.unmount();
+
+      searchOverrides.value = 'mode=add-account';
+      render(<LoginPage />);
+      await screen.findByLabelText('username_label', {}, { timeout: 10000 });
+      expect(screen.queryByTestId('login-welcome')).toBeNull();
+    } finally {
+      configOverrides.value = {};
+      searchOverrides.value = '';
     }
   }, 30_000);
 

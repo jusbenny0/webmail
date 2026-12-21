@@ -54,6 +54,8 @@ const configValidators = {
   loginWebsiteUrl: isString,
   loginUsernamePlaceholder: isString,
   loginForgotPasswordUrl: isString,
+  loginWelcomeTitle: isString,
+  loginWelcomeText: isString,
   loginLogoMaxHeight: isString,
   loginLogoMaxWidth: isString,
   loginShowHeading: isBoolean,

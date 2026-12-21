@@ -387,6 +387,10 @@ export const CONFIG_ENV_MAP: Record<string, { envVar?: string; fileEnvVar?: stri
   // portal. The login page links there under the password field. Empty
   // shows no link. Only http(s) URLs are used.
   loginForgotPasswordUrl: { envVar: 'LOGIN_FORGOT_PASSWORD_URL', type: 'url', defaultValue: '' },
+  // Optional welcome title and text above the sign-in form. Plain text; a blank
+  // line starts a new paragraph. Empty shows nothing.
+  loginWelcomeTitle: { envVar: 'LOGIN_WELCOME_TITLE', type: 'string', defaultValue: '' },
+  loginWelcomeText: { envVar: 'LOGIN_WELCOME_TEXT', type: 'string', defaultValue: '' },
   // Where users get the source of the build they are running (AGPL-3.0 §13).
   // Operators of a modified build point it at their fork; the About card then
   // links there instead of the upstream repository (#1161). Empty = upstream.

@@ -30,6 +30,8 @@ export const BRANDING_OVERRIDE_KEYS = [
   'loginWebsiteUrl',
   'loginUsernamePlaceholder',
   'loginForgotPasswordUrl',
+  'loginWelcomeTitle',
+  'loginWelcomeText',
   'loginLayout',
   'loginBackgroundLightUrl',
   'loginBackgroundDarkUrl',
@@ -86,6 +88,8 @@ export interface DomainBrandingEntry {
   loginWebsiteUrl?: string;
   loginUsernamePlaceholder?: string;
   loginForgotPasswordUrl?: string;
+  loginWelcomeTitle?: string;
+  loginWelcomeText?: string;
   loginLayout?: string;
   loginBackgroundLightUrl?: string;
   loginBackgroundDarkUrl?: string;

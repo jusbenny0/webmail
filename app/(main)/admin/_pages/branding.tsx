@@ -568,6 +568,27 @@ export function BrandingPage() {
     </SettingItem>
   );
 
+  const welcomeRows = (
+    <>
+      {textRow({ key: 'loginWelcomeTitle', label: 'Welcome title' }, 'Welcome to Example Mail')}
+      <SettingItem label="Welcome text">
+        <div className="flex w-full items-center gap-1.5 sm:w-auto">
+          {overrideBadge('loginWelcomeText')}
+          <textarea
+            rows={5}
+            value={currentValue('loginWelcomeText')}
+            onChange={(e) => handleChange('loginWelcomeText', e.target.value)}
+            placeholder="Plain text. A blank line starts a new paragraph."
+            aria-label="Welcome text"
+            spellCheck={false}
+            className={cn(inputClass, 'w-full min-w-0 sm:w-72')}
+          />
+          {isOverriddenInScope('loginWelcomeText') && <RevertButton onClick={() => handleRevert('loginWelcomeText')} />}
+        </div>
+      </SettingItem>
+    </>
+  );
+
   return (
     <div>
       <AdminPageHeader title={nav.page('branding')} description={nav.description('branding')} />
@@ -832,6 +853,10 @@ export function BrandingPage() {
 
         <SettingsSection id="company" title={nav.section('branding', 'company')}>
           {TEXT_FIELDS.map(field => textRow(field, 'placeholder' in field ? field.placeholder : field.key.includes('Url') ? 'https://...' : 'Enter value'))}
+        </SettingsSection>
+
+        <SettingsSection id="login-welcome" title="Welcome message" description="Shown above the sign-in form. Plain text; a blank line starts a new paragraph. Leave blank to show nothing.">
+          {welcomeRows}
         </SettingsSection>
 
         <SettingsSection
