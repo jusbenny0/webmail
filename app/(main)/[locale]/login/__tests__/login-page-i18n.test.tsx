@@ -141,6 +141,20 @@ describe('login page translations', () => {
     }
   }, 30_000);
 
+  it('treats a literal \\n, as `docker run --env-file` passes it, as a line break', async () => {
+    configOverrides.value = { loginWelcomeText: 'One.\\n\\nTwo,\\nsame.' };
+    try {
+      render(<LoginPage />);
+      const box = await screen.findByTestId('login-welcome', {}, { timeout: 10000 });
+      const paragraphs = box.querySelectorAll('p');
+      expect(paragraphs).toHaveLength(2);
+      expect(paragraphs[0].textContent).toBe('One.');
+      expect(paragraphs[1].textContent).toBe('Two,\nsame.');
+    } finally {
+      configOverrides.value = {};
+    }
+  }, 30_000);
+
   it('links to the password reset page only when one is configured', async () => {
     const { unmount } = render(<LoginPage />);
     await screen.findByLabelText('username_label', {}, { timeout: 10000 });

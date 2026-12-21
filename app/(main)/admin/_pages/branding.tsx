@@ -576,12 +576,14 @@ export function BrandingPage() {
           {overrideBadge('loginWelcomeText')}
           <textarea
             rows={5}
+            maxLength={2000}
+            dir="auto"
             value={currentValue('loginWelcomeText')}
             onChange={(e) => handleChange('loginWelcomeText', e.target.value)}
             placeholder="Plain text. A blank line starts a new paragraph."
             aria-label="Welcome text"
             spellCheck={false}
-            className={cn(inputClass, 'w-full min-w-0 sm:w-72')}
+            className={cn(inputClass, 'h-auto w-full min-w-0 py-2 sm:w-72')}
           />
           {isOverriddenInScope('loginWelcomeText') && <RevertButton onClick={() => handleRevert('loginWelcomeText')} />}
         </div>

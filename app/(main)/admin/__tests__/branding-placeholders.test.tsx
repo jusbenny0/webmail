@@ -37,6 +37,17 @@ describe('admin branding image fields', () => {
     expect(wildcardFavicon.getAttribute('title')).toBe('Enter URL');
   });
 
+  it('offers the login welcome text as a multi-line field', async () => {
+    render(<BrandingPage />);
+    await screen.findByRole('button', { name: 'mail.example.com' });
+    const field = screen.getByRole('textbox', { name: 'Welcome text' }) as HTMLTextAreaElement;
+    expect(field.tagName).toBe('TEXTAREA');
+    expect(field.rows).toBe(5);
+    expect(field.className).toContain('h-auto');
+    fireEvent.change(field, { target: { value: 'One.\n\nTwo.' } });
+    expect(field.value).toBe('One.\n\nTwo.');
+  });
+
   // onError hides the image; while a URL is being typed each partial URL fails,
   // and the hidden element used to stay hidden for the finished URL too.
   it('brings the preview back after a URL that failed to load', async () => {
